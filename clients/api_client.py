@@ -28,6 +28,7 @@ class APIClient:
         """
         Выполняет POST-запрос.
 
+        :rtype: Response
         :param url: URL-адрес эндпоинта.
         :param json: Данные в формате JSON.
         :param data: Форматированные данные формы (например, application/x-www-form-urlencoded).
