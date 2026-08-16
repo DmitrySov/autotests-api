@@ -19,8 +19,7 @@ class RefreshRequestDct(TypedDict):
     """
     refreshToken: str
 
-client = Client(base_url="http://localhost:8000")
-authentication_client = AuthenticationClient(client)
+
 class AuthenticationClient(APIClient):
     """
         Клиент для работы с /api/v1/authentication
