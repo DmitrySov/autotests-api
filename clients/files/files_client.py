@@ -14,7 +14,7 @@ class FilesClient(APIClient):
     """
         Клиент для работы с /api/v1/files
     """
-    def get_files(self, file_id: str) -> Response:
+    def get_files_api(self, file_id: str) -> Response:
         """
         Метод получения файла.
 
@@ -23,7 +23,7 @@ class FilesClient(APIClient):
         """
         return self.get(f'/api/v1/files{file_id}')
 
-    def create_file(self, request: CreateFileRequestDict) -> Response:
+    def create_file_api(self, request: CreateFileRequestDict) -> Response:
         """Метод создания файла.
 
         :param request: Словарь с filename, directory, upload_file.
@@ -32,7 +32,7 @@ class FilesClient(APIClient):
         return self.post('/api/v1/files', data=request,
                          files= {"upload_file": open(request['upload_file'], "rb")})
 
-    def delete_file(self, file_id: str) -> Response:
+    def delete_file_api(self, file_id: str) -> Response:
         """Метод удаления файла.
 
         :param file_id: Идентификатор файла
