@@ -35,7 +35,7 @@ class UpdateCourseRequestDict(TypedDict):
 
 
 class CoursesClient(APIClient):
-    def get_courses_apa (self, query: GetCoursesQueryDict):
+    def get_courses_api (self, query: GetCoursesQueryDict):
         """
                Метод получения списка курсов.
 
