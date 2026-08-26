@@ -8,7 +8,7 @@ from clients.public_http_builder import get_public_http_client
 from clients.users.private_users_client import PrivateUsersClient
 
 
-class CreateUserResponse(TypedDict):
+class CreateUserRequestDict(TypedDict):
     """
         Описание структуры запроса на создание пользователя.
     """
@@ -24,7 +24,7 @@ class PublicUsersClient(APIClient):
        Клиент для работы с /api/v1/users
     """
 
-    def create_user_api(self, response: CreateUserResponse) -> Response:
+    def create_user_api(self, response: CreateUserRequestDict) -> Response:
         """
              Метод выполняет создание пользователя.
              :param response:
