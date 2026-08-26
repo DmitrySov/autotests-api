@@ -1,12 +1,14 @@
 import httpx
-from typedict import TypeDict
+from typing import TypedDict
 
-from httpx import Response
+from httpx import Response, Client
 
 from clients.api_client import APIClient
+from clients.public_http_builder import get_public_http_client
+from clients.users.private_users_client import PrivateUsersClient
 
 
-class CreateUserResponse(TypeDict):
+class CreateUserResponse(TypedDict):
     """
         Описание структуры запроса на создание пользователя.
     """
@@ -30,3 +32,13 @@ class PublicUsersClient(APIClient):
              :return: Ответ от сервера в виде объекта httpx.Response
         """
         return self.post("/api/v1/users", json=response)
+
+
+def get_public_user_client() -> PublicUsersClient:
+    """
+    Функция создает экземпляр PublicUsersClient уже с настроенным HTTP-клиентом.
+    :return: Готовый к пользованию PublicUsersClient
+    """
+    return PublicUsersClient(client=get_public_http_client())
+
+
