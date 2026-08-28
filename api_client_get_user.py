@@ -18,8 +18,7 @@ create_user_request = CreateUserRequestDict(
 )
 
 # отправляем POST запрос на создание пользователя
-create_user_response = public_user_client.create_user_api(create_user_request)
-create_user_response_data = create_user_response.json()
+create_user_response_data = public_user_client.create_user(create_user_request)
 print("Create user data:", create_user_response_data)
 
 # Инициализируем пользовательские данные для аутентификации
@@ -32,7 +31,6 @@ authentication_user = AuthenticationUserDict(
 private_user_client = get_private_user_client(authentication_user)
 
 # Отправляем GET запрос на получение данных пользователя
-get_user_response = private_user_client.get_users_api(create_user_response_data['user']['id'])
-get_user_response_data = get_user_response.json()
+get_user_response_data = private_user_client.get_user(create_user_response_data['user']['id'])
 print("Get user data:", get_user_response_data)
 

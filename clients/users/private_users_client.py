@@ -13,12 +13,30 @@ class UpdateUserRequestDict(TypedDict):
     middleName: str | None
 
 
+class User(TypedDict):
+    """
+        Описание структуры пользователя
+    """
+    id: str
+    email: str
+    lastName: str
+    firstName: str
+    middleName: str
+
+
+class GetUserResponseDict(TypedDict):
+    """
+        Описание структуры ответа получения пользователя.
+    """
+    user: User
+
+
 class PrivateUsersClient(APIClient):
     """
     Клиент для работы с /api/v1/users
     """
 
-    def get_users_me_api(self) -> Response:
+    def get_user_me_api(self) -> Response:
         """
         Метод для получения текущего пользователя.
 
@@ -26,7 +44,7 @@ class PrivateUsersClient(APIClient):
         """
         return self.get('/api/v1/users/me')
 
-    def get_users_api(self, user_id: str) -> Response:
+    def get_user_api(self, user_id: str) -> Response:
         """
         Метод получения пользователя по идентификатору.
 
@@ -35,7 +53,7 @@ class PrivateUsersClient(APIClient):
         """
         return self.get(f'/api/v1/users/{user_id}')
 
-    def update_users_api(self, user_id: str, request: UpdateUserRequestDict) -> Response:
+    def update_user_api(self, user_id: str, request: UpdateUserRequestDict) -> Response:
         """
         Метод обновления пользователя по идентификатору.
 
@@ -45,7 +63,7 @@ class PrivateUsersClient(APIClient):
         """
         return self.patch(f'/api/v1/users/{user_id}', json=request)
 
-    def delete_users_api(self, user_id: str) -> Response:
+    def delete_user_api(self, user_id: str) -> Response:
         """
         Метод удаления пользователя по идентификатору.
 
@@ -54,6 +72,9 @@ class PrivateUsersClient(APIClient):
         """
         return self.delete(f'/api/v1/users/{user_id}')
 
+    def get_user(self, user_id: str) -> GetUserResponseDict:
+        response_data = self.get_user_api(user_id)
+        return response_data.json()
 
 def get_private_user_client(user: AuthenticationUserDict) -> PrivateUsersClient:
     """
