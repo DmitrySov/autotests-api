@@ -35,7 +35,7 @@ file_data_payload = {
 }
 
 file_path_payload = {
-    "upload_file": open("./test_data/c64580042ecd065b61a240cf58ac2646.jpg", "rb"),
+    "upload_file": open("test_data/kotik.jpg", "rb"),
 }
 
 create_file_response = httpx.post("http://localhost:8000/api/v1/files", data=file_data_payload, files=file_path_payload,

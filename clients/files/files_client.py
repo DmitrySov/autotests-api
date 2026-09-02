@@ -41,6 +41,10 @@ class FilesClient(APIClient):
         :return: Ответ от сервера в виде объекта httpx.Response"""
         return self.delete(f'/api/v1/files{file_id}')
 
+    def create_file(self, request: CreateFileRequestDict) -> Response:
+        response_data = self.create_file_api(request)
+        return response_data.json()
+
 
 def get_files_client(user: AuthenticationUserDict) -> FilesClient:
     """
