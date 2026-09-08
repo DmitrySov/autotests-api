@@ -4,6 +4,7 @@ from typing import TypedDict
 from httpx import Response
 
 from clients.api_client import APIClient
+from clients.private_http_builder import AuthenticationUserDict, get_private_http_client
 from httpx_create_user import response
 
 
@@ -84,6 +85,14 @@ class ExercisesClient(APIClient):
         :return: Ответ от сервера в виде объекта httpx.Response
         """
         return self.delete(f"/api/v1/exercise{exercise_id}")
+
+
+def get_exercises_client(user: AuthenticationUserDict) -> ExercisesClient:
+    """
+    Функция создает экземпляр PublicUsersClient уже с настроенным HTTP-клиентом.
+    :return: Готовый к пользованию PublicUsersClient
+    """
+    return ExercisesClient(get_private_http_client(user))
 
 
 
