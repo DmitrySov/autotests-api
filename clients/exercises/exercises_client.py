@@ -7,6 +7,18 @@ from clients.api_client import APIClient
 from clients.private_http_builder import AuthenticationUserDict, get_private_http_client
 from httpx_create_user import response
 
+class Exercise(TypedDict):
+    id: str
+    title: str
+    courseId: str
+    maxScore: int
+    minScore: int
+    orderIndex: int
+    description: str
+    estimatedTime: str
+
+class GetExerciseRequestDict(TypedDict)
+    exercise: Exercise
 
 class GetExercisesQueryDict(TypedDict):
     """
@@ -85,6 +97,10 @@ class ExercisesClient(APIClient):
         :return: Ответ от сервера в виде объекта httpx.Response
         """
         return self.delete(f"/api/v1/exercise{exercise_id}")
+
+    def get_exercise(self, exercise_id) -> Response:
+        response_data = self.get_exercise_api(exercise_id)
+        return response_data.json()
 
 
 def get_exercises_client(user: AuthenticationUserDict) -> ExercisesClient:
