@@ -17,8 +17,8 @@ class Exercise(TypedDict):
     description: str
     estimatedTime: str
 
-class GetExerciseRequestDict(TypedDict)
-    exercise: Exercise
+class GetExercisesResponseDict(TypedDict):
+    exercise: list[Exercise]
 
 class GetExercisesQueryDict(TypedDict):
     """
@@ -98,8 +98,20 @@ class ExercisesClient(APIClient):
         """
         return self.delete(f"/api/v1/exercise{exercise_id}")
 
-    def get_exercise(self, exercise_id) -> Response:
+    def get_exercises(self, query: GetExercisesQueryDict) -> GetExercisesResponseDict:
+        response_data = self.get_exercise_api(query)
+        return response_data.json()
+
+    def get_exercise(self, exercise_id: str) -> Response:
         response_data = self.get_exercise_api(exercise_id)
+        return response_data.json()
+
+    def create_exercise(self, request : CreateExerciseRequestDict) -> GetExercisesResponseDict:
+        response_data = self.get_exercises_api(request)
+        return response_data.json()
+
+    def update_exercise(self, exercise_id: str, request: UpdateExerciseRequestDict) -> GetExercisesResponseDict:
+        response_data = self.update_exercise_api(exercise_id, request)
         return response_data.json()
 
 
