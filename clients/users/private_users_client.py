@@ -76,6 +76,7 @@ class PrivateUsersClient(APIClient):
         response_data = self.get_user_api(user_id)
         return response_data.json()
 
+
 def get_private_user_client(user: AuthenticationUserDict) -> PrivateUsersClient:
     """
         Функция создаёт экземпляр PrivateUsersClient с уже настроенным HTTP-клиентом.

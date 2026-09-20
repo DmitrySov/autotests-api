@@ -1,11 +1,8 @@
 import httpx
 from typing import TypedDict
-
 from httpx import Response, Client
-
 from clients.api_client import APIClient
 from clients.public_http_builder import get_public_http_client
-from clients.users.private_users_client import PrivateUsersClient
 
 
 class CreateUserRequestDict(TypedDict):
@@ -17,6 +14,7 @@ class CreateUserRequestDict(TypedDict):
     lastName: str
     firstName: str
     middleName: str
+
 
 # Добавили описание структуры пользователя
 class User(TypedDict):
@@ -36,6 +34,7 @@ class CreateUserResponseDict(TypedDict):
     """
     user: User
 
+
 class PublicUsersClient(APIClient):
     """
        Клиент для работы с /api/v1/users
@@ -44,7 +43,6 @@ class PublicUsersClient(APIClient):
     def create_user_api(self, request: CreateUserRequestDict) -> Response:
         """
              Метод выполняет создание пользователя.
-             :param response:
              :param request: Словарь с email, password, lastName, firstName, middleName.
              :return: Ответ от сервера в виде объекта httpx.Response
         """
@@ -53,6 +51,7 @@ class PublicUsersClient(APIClient):
     def create_user(self, request: CreateUserRequestDict) -> CreateUserResponseDict:
         response_data = self.create_user_api(request)
         return response_data.json()
+
 
 def get_public_user_client() -> PublicUsersClient:
     """

@@ -7,6 +7,7 @@ from clients.api_client import APIClient
 from clients.private_http_builder import AuthenticationUserDict, get_private_http_client
 from httpx_create_user import response
 
+
 class Exercise(TypedDict):
     id: str
     title: str
@@ -17,8 +18,10 @@ class Exercise(TypedDict):
     description: str
     estimatedTime: str
 
+
 class GetExercisesResponseDict(TypedDict):
     exercise: list[Exercise]
+
 
 class GetExercisesQueryDict(TypedDict):
     """
@@ -52,12 +55,11 @@ class UpdateExerciseRequestDict(TypedDict):
     estimatedTime: str
 
 
-
 class ExercisesClient(APIClient):
     """
     Клиент для работы с /api/v1/exercises
     """
-    def get_exercises_api(self, query : GetExercisesQueryDict) -> Response:
+    def get_exercises_api(self, query: GetExercisesQueryDict) -> Response:
         """
         Метод получения списка заданий.
         :param query: Словарь с courseId.
@@ -73,7 +75,7 @@ class ExercisesClient(APIClient):
         """
         return self.get(f"/api/v1/exercise{exercise_id}")
 
-    def create_exercise_api(self, request : CreateExerciseRequestDict) -> Response:
+    def create_exercise_api(self, request: CreateExerciseRequestDict) -> Response:
         """
         Метод для создания задания
         :param request: Словарь с title, courseId, maxScore, minScore, orderIndex, description, estimatedTime
@@ -81,7 +83,7 @@ class ExercisesClient(APIClient):
         """
         return self.post("/api/v1/exercises", json=request)
 
-    def update_exercise_api(self, exercise_id, request : UpdateExerciseRequestDict) -> Response:
+    def update_exercise_api(self, exercise_id, request: UpdateExerciseRequestDict) -> Response:
         """
         Метод для обновления задания
         :param exercise_id: индентификатор задания
@@ -106,8 +108,8 @@ class ExercisesClient(APIClient):
         response_data = self.get_exercise_api(exercise_id)
         return response_data.json()
 
-    def create_exercise(self, request : CreateExerciseRequestDict) -> GetExercisesResponseDict:
-        response_data = self.get_exercises_api(request)
+    def create_exercise(self, request: CreateExerciseRequestDict) -> GetExercisesResponseDict:
+        response_data = self.create_exercise_api(request)
         return response_data.json()
 
     def update_exercise(self, exercise_id: str, request: UpdateExerciseRequestDict) -> GetExercisesResponseDict:

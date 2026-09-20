@@ -4,9 +4,11 @@ from httpx import Client
 
 from clients.authentication.authentication_client import get_authentication_client, LoginRequestDict
 
+
 class AuthenticationUserDict(TypedDict):
     email: str
     password: str
+
 
 def get_private_http_client(user: AuthenticationUserDict) -> Client:
     """
@@ -22,5 +24,5 @@ def get_private_http_client(user: AuthenticationUserDict) -> Client:
     # Выполняем POST запрос и аутентифицируемся
     login_response = authentication_client.login(login_request)
 
-    return Client(timeout=100, base_url="http://localhost:8000", headers={"Authorization": f"Bearer {login_response
-    ['token']['accessToken']}"})
+    return Client(timeout=100, base_url="http://localhost:8000",
+                  headers={"Authorization": f"Bearer {login_response['token']['accessToken']}"})
